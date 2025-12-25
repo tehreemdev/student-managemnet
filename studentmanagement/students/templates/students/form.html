@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl">
+  <h1 class="text-2xl font-semibold mb-6">{{ title }}</h1>
+
+  <div class="bg-white shadow-sm rounded-xl border border-slate-200 p-6">
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+
+      {% for field in form %}
+        <div>
+          <label class="block mb-1 text-sm font-medium text-slate-700">
+            {{ field.label }}
+          </label>
+
+          {{ field }}
+
+          {% if field.help_text %}
+            <p class="mt-1 text-xs text-slate-500">{{ field.help_text }}</p>
+          {% endif %}
+
+          {% for error in field.errors %}
+            <p class="mt-1 text-sm text-rose-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <div class="pt-2 flex items-center gap-3">
+        <button type="submit"
+                class="px-4 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700">
+          Save
+        </button>
+
+        <a href="{% url 'students:list' %}"
+           class="px-4 py-2 rounded-md border border-slate-300 hover:bg-slate-100">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.classList.add(
+      'w-full','px-3','py-2','rounded-md','border',
+      'border-slate-300','focus:outline-none',
+      'focus:ring-2','focus:ring-indigo-500'
+    );
+  });
+</script>
+{% endblock %}

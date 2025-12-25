@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-semibold">All Students</h1>
+    <a href="{% url 'students:add' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700">
+      <span class="i-heroicons-plus w-4 h-4"></span> Add Student
+    </a>
+  </div>
+
+  <div class="bg-white shadow-sm rounded-xl border border-slate-200 overflow-hidden">
+    <table class="w-full text-left">
+      <thead class="bg-slate-50 text-slate-600 text-sm">
+        <tr>
+          <th class="px-4 py-3">Name</th>
+          <th class="px-4 py-3">Email</th>
+          <th class="px-4 py-3">Age</th>
+          <th class="px-4 py-3">Course</th>
+          <th class="px-4 py-3 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        {% for s in students %}
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-3 font-medium">{{ s.name }}</td>
+            <td class="px-4 py-3 text-slate-700">{{ s.email }}</td>
+            <td class="px-4 py-3">{{ s.age }}</td>
+            <td class="px-4 py-3">{{ s.course }}</td>
+            <td class="px-4 py-3">
+              <div class="flex items-center gap-2 justify-end">
+                <a href="{% url 'students:edit' s.id %}" class="px-3 py-1.5 rounded-md border border-slate-300 hover:bg-slate-100">Edit</a>
+                <a href="{% url 'students:delete' s.id %}" class="px-3 py-1.5 rounded-md bg-rose-600 text-white hover:bg-rose-700">Delete</a>
+              </div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td class="px-4 py-6 text-center text-slate-500" colspan="5">No students yet. Add your first record.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
